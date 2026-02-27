@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Store | Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Manrope", "sans-serif"],
+              display: ["Playfair Display", "serif"],
+            },
+            colors: {
+              brand: {
+                sand: "#f7f2ea",
+                ink: "#1f2937",
+                clay: "#b45309",
+                mist: "#e5e7eb",
+              },
+            },
+            boxShadow: {
+              soft: "0 10px 30px -15px rgba(17, 24, 39, 0.28)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-up {
+        animation: fadeSlideUp 0.6s ease forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.08s;
+      }
+      .delay-2 {
+        animation-delay: 0.16s;
+      }
+      .delay-3 {
+        animation-delay: 0.24s;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-brand-sand text-brand-ink">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_#fde68a_0,_transparent_36%),radial-gradient(circle_at_bottom_left,_#ddd6fe_0,_transparent_34%)] opacity-30"></div>
+    <header class="sticky top-0 z-50 border-b border-amber-100/80 bg-brand-sand/85 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a href="#" class="font-display text-2xl tracking-tight">Aurelia</a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold md:flex">
+          <a href="#" class="transition hover:text-brand-clay">Home</a>
+          <a href="#" class="transition hover:text-brand-clay">Collections</a>
+          <a href="#" class="transition hover:text-brand-clay">New Arrivals</a>
+          <a href="#" class="transition hover:text-brand-clay">Contact</a>
+        </nav>
+        <button
+          type="button"
+          class="rounded-full border border-brand-mist bg-white px-4 py-2 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          data-cart-button
+        >
+          Cart (0)
+        </button>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section class="mb-10 fade-up">
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-clay">Curated essentials</p>
+        <h1 class="mt-3 max-w-3xl font-display text-4xl leading-tight sm:text-5xl">
+          Premium products for modern living.
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm text-slate-600 sm:text-base">
+          Clean, elevated design with quality materials. Use this static structure as your base and connect your TypeScript logic.
+        </p>
+      </section>
+
+      <section class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" id="product-list">
+        <article
+          class="fade-up delay-1 overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+            alt="Product image"
+            class="h-56 w-full object-cover transition duration-500 hover:scale-105"
+          />
+          <div class="space-y-3 p-5">
+            <h2 class="text-xl font-semibold" data-product-name>Classic Watch</h2>
+            <p class="text-sm leading-relaxed text-slate-600" data-product-description>
+              Minimal profile, sapphire glass, and a stitched leather strap.
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-2xl font-extrabold tracking-tight" data-product-price>$129</span>
+              <button
+                type="button"
+                class="rounded-full bg-brand-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700"
+                data-add-to-cart
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="fade-up delay-2 overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+            alt="Premium sneakers"
+            class="h-56 w-full object-cover transition duration-500 hover:scale-105"
+          />
+          <div class="space-y-3 p-5">
+            <h2 class="text-xl font-semibold" data-product-name>Urban Runner</h2>
+            <p class="text-sm leading-relaxed text-slate-600" data-product-description>
+              Lightweight performance sneaker with all-day cushioning.
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-2xl font-extrabold tracking-tight" data-product-price>$159</span>
+              <button
+                type="button"
+                class="rounded-full bg-brand-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700"
+                data-add-to-cart
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="fade-up delay-3 overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80"
+            alt="Leather bag"
+            class="h-56 w-full object-cover transition duration-500 hover:scale-105"
+          />
+          <div class="space-y-3 p-5">
+            <h2 class="text-xl font-semibold" data-product-name>Leather Carry</h2>
+            <p class="text-sm leading-relaxed text-slate-600" data-product-description>
+              Hand-finished full-grain leather designed for daily utility.
+            </p>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-2xl font-extrabold tracking-tight" data-product-price>$219</span>
+              <button
+                type="button"
+                class="rounded-full bg-brand-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700"
+                data-add-to-cart
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="mt-14 border-t border-amber-100 bg-white/80">
+      <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div>
+          <h3 class="font-display text-2xl">Aurelia</h3>
+          <p class="mt-3 max-w-xs text-sm text-slate-600">
+            Premium everyday goods with timeless aesthetics and practical craftsmanship.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Shop</h4>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#" class="transition hover:text-brand-clay">Watches</a></li>
+            <li><a href="#" class="transition hover:text-brand-clay">Footwear</a></li>
+            <li><a href="#" class="transition hover:text-brand-clay">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-500">Newsletter</h4>
+          <form class="mt-3 flex gap-2">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="w-full rounded-full border border-brand-mist px-4 py-2 text-sm outline-none ring-amber-200 transition focus:ring-2"
+            />
+            <button
+              type="submit"
+              class="rounded-full bg-brand-ink px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-700"
+            >
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-amber-100 px-4 py-4 text-center text-xs text-slate-500 sm:px-6 lg:px-8">
+        © 2026 Aurelia. All rights reserved.
+      </div>
+    </footer>
+  </body>
+</html>
